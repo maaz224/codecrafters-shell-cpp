@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <string>
 #include <vector>
@@ -30,7 +31,7 @@ int main() {
   std::cin >> input;
   if( getCommandType(input) == Command::UNKNOWN )
   {
-    std::cout << "$ {command}: command not found";
+    std::cout << "$" << input<< ":command not found";
   }
   std::cout << "$ ";
 }
