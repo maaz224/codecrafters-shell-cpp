@@ -9,6 +9,7 @@ using namespace std;
       START, 
       STOP,
       PAUSE,
+      ECHO,
       EXIT, 
       UNKNOWN
   };
@@ -19,6 +20,7 @@ using namespace std;
       if(cmd == "STOP") return Command::STOP;
       if(cmd == "PAUSE") return Command::PAUSE;
       if(cmd == "exit") return Command::EXIT;
+      if(cmd == "echo") return Command::ECHO;
       return  Command::UNKNOWN; 
 
   }
@@ -32,21 +34,31 @@ int main() {
   {
   std::cout << "$ ";
   string input;
+  string output; 
   // TODO: Uncomment the code below to pass the first stage
  std::getline(std::cin, input);
+ int i = 0; 
+  for(; i < input.length() && input[i] != ' '; i++)
+  {
+    output.push_back(input[i]);
+  }
   
   
-  
-  //if( getCommandType(input) == Command::UNKNOWN )
-  //{
-              //std::cout << input << ": command not found" << std::endl;
+  if( getCommandType(output) == Command::UNKNOWN )
+  {
+              std::cout << input << ": command not found" << std::endl;
 
-  //}
-  if(getCommandType(input) == Command::EXIT)
+  }
+  if(getCommandType(output) == Command::ECHO)
+  {
+    
+  }
+  if(getCommandType(output) == Command::EXIT)
   {
        break; 
   }
-   std::cout << input << ": command not found" << std::endl;
+
+   //std::cout << input << ": command not found" << std::endl;
 
   }
   return 0; 
