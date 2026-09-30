@@ -30,15 +30,14 @@ int main() {
   std::cout << "$ ";
   string input;
   // TODO: Uncomment the code below to pass the first stage
-  std::cin >> input;
+ std::getline(std::cin, input);
   
   
   
   if( getCommandType(input) == Command::UNKNOWN )
   {
-    std::cout << input<< ": command not found";
-  }
+              std::cout << input << ": command not found" << std::endl;
 
   }
- 
+  }
 }
