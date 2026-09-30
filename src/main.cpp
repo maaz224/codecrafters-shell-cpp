@@ -8,6 +8,7 @@ using namespace std;
       START, 
       STOP,
       PAUSE,
+      EXIT, 
       UNKNOWN
   };
 
@@ -16,6 +17,7 @@ using namespace std;
       if(cmd == "START") return Command::START;
       if(cmd == "STOP") return Command::STOP;
       if(cmd == "PAUSE") return Command::PAUSE;
+      if(cmd == "EXIT") return Command::EXIT;
       return  Command::UNKNOWN; 
 
   }
@@ -38,6 +40,10 @@ int main() {
   {
               std::cout << input << ": command not found" << std::endl;
 
+  }
+  if(getCommandType(input) == Command::EXIT)
+  {
+       break; 
   }
   }
 }
