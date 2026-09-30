@@ -41,7 +41,7 @@ int main() {
               std::cout << input << ": command not found" << std::endl;
 
   }
-  if(getCommandType(input) == Command::EXIT)
+  else if(getCommandType(input) == Command::EXIT)
   {
        return 0;
   }
