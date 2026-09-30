@@ -43,7 +43,7 @@ int main() {
   }
   if(getCommandType(input) == Command::EXIT)
   {
-       exit(0);
+       return 0;
   }
   }
 }
