@@ -33,7 +33,7 @@ int main() {
   std::cin >> input;
   
   
-  std::cout << "$ ";
+  
   if( getCommandType(input) == Command::UNKNOWN )
   {
     std::cout << input<< ": command not found";
