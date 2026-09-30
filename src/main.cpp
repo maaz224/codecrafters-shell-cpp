@@ -17,7 +17,7 @@ using namespace std;
       if(cmd == "START") return Command::START;
       if(cmd == "STOP") return Command::STOP;
       if(cmd == "PAUSE") return Command::PAUSE;
-      if(cmd == "EXIT") return Command::EXIT;
+      if(cmd == "exit" || "EXIT") return Command::EXIT;
       return  Command::UNKNOWN; 
 
   }
