@@ -1,4 +1,4 @@
-#isdafaiiinclude <iostream>
+#include <iostream>
 #include <string>
 using namespace std; 
 int main() {
@@ -7,5 +7,5 @@ int main() {
   std::cerr << std::unitbuf;
 
   // TODO: Uncomment the code below to pass the first stage
-   cout << "$ ";
+  std::cout << "$ ";
 }
