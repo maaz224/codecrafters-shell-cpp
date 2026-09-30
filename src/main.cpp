@@ -51,7 +51,8 @@ int main() {
   }
   if(getCommandType(output) == Command::ECHO)
   {
-    
+      string remaining_text = input.substr(i + 1);
+      cout << remaining_text << "\n";
   }
   if(getCommandType(output) == Command::EXIT)
   {
