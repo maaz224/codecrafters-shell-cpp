@@ -1,4 +1,5 @@
 
+
 #include <iostream>
 #include <string>
 #include <vector>
@@ -36,16 +37,17 @@ int main() {
   
   
   
-  if( getCommandType(input) == Command::UNKNOWN )
-  {
-              std::cout << input << ": command not found" << std::endl;
+  //if( getCommandType(input) == Command::UNKNOWN )
+  //{
+              //std::cout << input << ": command not found" << std::endl;
 
-  }
-  else if(getCommandType(input) == Command::EXIT)
+  //}
+  if(getCommandType(input) == Command::EXIT)
   {
        break; 
   }
-  
+   std::cout << input << ": command not found" << std::endl;
+
   }
   return 0; 
 }
