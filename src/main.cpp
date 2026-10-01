@@ -1,4 +1,3 @@
-i
 
 #include <iostream>
 #include <string>
