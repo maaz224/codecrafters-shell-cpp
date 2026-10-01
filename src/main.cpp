@@ -61,12 +61,12 @@ if(getCommandType(output) == Command::TYPE)
       if(getCommandType(remaining_text) == Command::ECHO)
       {
     
-        cout << remaining_text << " is a shell builtin";
+        cout << remaining_text << " is a shell builtin" << std::endl;;
       }
        if(getCommandType(remaining_text) == Command::EXIT)
       {
     
-        cout << remaining_text << " is a shell builtin";
+        cout << remaining_text << " is a shell builtin" << std::endl;;
       }
       if( getCommandType(remaining_text) == Command::UNKNOWN )
       {
