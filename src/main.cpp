@@ -1,4 +1,4 @@
-
+i
 
 #include <iostream>
 #include <string>
@@ -10,6 +10,7 @@ using namespace std;
       STOP,
       PAUSE,
       ECHO,
+      TYPE,
       EXIT, 
       UNKNOWN
   };
@@ -19,9 +20,10 @@ using namespace std;
       if(cmd == "START") return Command::START;
       if(cmd == "STOP") return Command::STOP;
       if(cmd == "PAUSE") return Command::PAUSE;
-      if(cmd == "exit") return Command::EXIT;
-      if(cmd == "echo") return Command::ECHO;
-      return  Command::UNKNOWN; 
+      if(cmd == "exit" || cmd == " exit") return Command::EXIT;
+      if(cmd == "echo" || cmd == " echo") return Command::ECHO;
+      if(cmd == "type") return Command::TYPE;
+        return  Command::UNKNOWN; 
 
   }
 int main() {
@@ -53,6 +55,26 @@ int main() {
   {
       string remaining_text = input.substr(i + 1);
       cout << remaining_text << "\n";
+  }
+if(getCommandType(output) == Command::TYPE)
+  {
+      string remaining_text = input.substr(i + 1);
+      if(getCommandType(remaining_text) == Command::ECHO)
+      {
+    
+        cout << remaining_text << " is a shell builtin";
+      }
+       if(getCommandType(remaining_text) == Command::EXIT)
+      {
+    
+        cout << remaining_text << " is a shell builtin";
+      }
+      if( getCommandType(remaining_text) == Command::UNKNOWN )
+      {
+        cout << input << ": command not found" << std::endl;
+
+      }
+
   }
   if(getCommandType(output) == Command::EXIT)
   {
