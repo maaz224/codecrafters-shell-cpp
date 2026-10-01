@@ -13,6 +13,10 @@ using namespace std;
       EXIT, 
       UNKNOWN
   };
+enum class Path
+{
+  EXECUTABLE 
+};
 
   Command getCommandType (const string& cmd)
   {
@@ -25,6 +29,13 @@ using namespace std;
         return  Command::UNKNOWN; 
 
   }
+
+Path getPathExecutable(const string& path)
+{
+    //implement a file search 
+    //
+} 
+
 int main() {
 
   // Flush after every std::cout / std:cerr
