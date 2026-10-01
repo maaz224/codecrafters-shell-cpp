@@ -68,6 +68,11 @@ if(getCommandType(output) == Command::TYPE)
     
         cout << remaining_text << " is a shell builtin" << std::endl;;
       }
+      if(getCommandType(remaining_text) == Command::TYPE)
+      {
+    
+        cout << remaining_text << " is a shell builtin" << std::endl;;
+      }
       if( getCommandType(remaining_text) == Command::UNKNOWN )
       {
         cout << input << ": command not found" << std::endl;
