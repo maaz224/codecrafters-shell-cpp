@@ -75,7 +75,7 @@ if(getCommandType(output) == Command::TYPE)
       }
       if( getCommandType(remaining_text) == Command::UNKNOWN )
       {
-        cout << remaining_text << ": command not found" << std::endl;
+        cout << remaining_text << ": not found" << std::endl;
 
       }
 
