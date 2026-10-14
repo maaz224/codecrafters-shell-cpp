@@ -69,7 +69,7 @@ std::string checkingPathbyCommand(const std::string&path)
     return "not found";
   }
   //PATH="/usr/bin:/usr/local/bin:$PATH"
-  string paths = "/usr/bin:/usr/local/bin:" + string(enviormentPath);
+  string paths = string(enviormentPath);
   auto dirs = splitPath(paths);
   string candidate;
      for(const string& dir : dirs)
