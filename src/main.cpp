@@ -74,9 +74,11 @@ std::string checkingPathbyCommand(const std::string&path)
   string candidate;
      for(const string& dir : dirs)
      {
-       if(isExecutable(dir))
-       {
+       
+      
          candidate = dir + "/" + path;
+      if(isExecutable(candidate))
+       {
          return "is " + candidate;
        }
 
