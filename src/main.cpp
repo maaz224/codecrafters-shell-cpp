@@ -136,7 +136,7 @@ if(getCommandType(output) == Command::TYPE)
       if( getCommandType(remaining_text) == Command::UNKNOWN )
       {
          string result = checkingPathbyCommand(remaining_text);
-         cout << result << endl;  
+         cout << remaining_text << result << endl;  
       }
 
   }
