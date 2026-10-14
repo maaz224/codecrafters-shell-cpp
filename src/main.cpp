@@ -37,7 +37,7 @@ vector<string> splitPath(string &path)
 {
   std::vector<std::string> result;
   std::string current;
-      for(int i = 0; i < path.length(); i++)
+      for(size_t i = 0; i < path.length(); i++)
       {
         if(path[i] == ':')
         {
