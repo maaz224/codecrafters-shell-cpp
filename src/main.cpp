@@ -1,22 +1,22 @@
-
+#include <cstdlib>
 #include <iostream>
 #include <string>
 #include <vector>
+#include <filesystem>
+#include <unistd.h>
+#include <ranges>
+#include <string_view>
 using namespace std;
-  enum class Command 
+  enum class Command
   {
-      START, 
+      START,
       STOP,
       PAUSE,
       ECHO,
       TYPE,
-      EXIT, 
+      EXIT,
       UNKNOWN
   };
-enum class Path
-{
-  EXECUTABLE 
-};
 
   Command getCommandType (const string& cmd)
   {
@@ -26,16 +26,64 @@ enum class Path
       if(cmd == "exit" || cmd == " exit") return Command::EXIT;
       if(cmd == "echo" || cmd == " echo") return Command::ECHO;
       if(cmd == "type") return Command::TYPE;
-        return  Command::UNKNOWN; 
+        return  Command::UNKNOWN;
 
   }
-
-Path getPathExecutable(const string& path)
+bool isExecutable(const std::string&path)
 {
-    //implement a file search 
-    //
-} 
+  return std::filesystem::exists(path) && access(path.c_str(), X_OK) == 0;
+}
+vector<string> splitPath(string &path)
+{
+  std::vector<std::string> result;
+  std::string current;
+      for(int i = 0; i < path.length(); i++)
+      {
+        if(path[i] == ':')
+        {
+          if(!current.empty())
+          {
+            result.push_back(current);
+            current.clear();
+          }
 
+        }
+           else
+          {
+            current += path[i];
+          }
+       
+      }
+        if(!current.empty())
+        {
+          result.push_back(current);
+        }
+
+      return result;
+}
+std::string checkingPathbyCommand(const std::string&path)
+{
+  const char* enviormentPath = std::getenv("PATH");
+  if(enviormentPath == nullptr)
+  {
+    return "not found";
+  }
+  string paths = enviormentPath;
+  auto dirs = splitPath(paths);
+  string candidate;
+     for(const string& dir : dirs)
+     {
+       if(isExecutable(dir))
+       {
+         candidate = dir + "/" + path;
+         return "is " + candidate;
+       }
+
+       }
+         return "not found";
+     
+ 
+}
 int main() {
 
   // Flush after every std::cout / std:cerr
@@ -46,16 +94,16 @@ int main() {
   {
   std::cout << "$ ";
   string input;
-  string output; 
+  string output;
   // TODO: Uncomment the code below to pass the first stage
  std::getline(std::cin, input);
- int i = 0; 
+ int i = 0;
   for(; i < input.length() && input[i] != ' '; i++)
   {
     output.push_back(input[i]);
   }
-  
-  
+ 
+ 
   if( getCommandType(output) == Command::UNKNOWN )
   {
               std::cout << input << ": command not found" << std::endl;
@@ -71,33 +119,33 @@ if(getCommandType(output) == Command::TYPE)
       string remaining_text = input.substr(i + 1);
       if(getCommandType(remaining_text) == Command::ECHO)
       {
-    
+   
         cout << remaining_text << " is a shell builtin" << std::endl;;
       }
        if(getCommandType(remaining_text) == Command::EXIT)
       {
-    
+   
         cout << remaining_text << " is a shell builtin" << std::endl;;
       }
       if(getCommandType(remaining_text) == Command::TYPE)
       {
-    
+   
         cout << remaining_text << " is a shell builtin" << std::endl;;
       }
       if( getCommandType(remaining_text) == Command::UNKNOWN )
       {
-        cout << remaining_text << ": not found" << std::endl;
-
+         string result = checkingPathbyCommand(remaining_text);
+         cout << result << endl;  
       }
 
   }
   if(getCommandType(output) == Command::EXIT)
   {
-       break; 
+       break;
   }
 
    //std::cout << input << ": command not found" << std::endl;
 
   }
-  return 0; 
+  return 0;
 }
