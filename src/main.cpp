@@ -31,7 +31,7 @@ using namespace std;
   }
 bool isExecutable(const std::string&path)
 {
-  return std::filesystem::exists(path) && filesystem::is_regular_file(path) && access(path.c_str(), X_OK) == 0;
+  return std::filesystem::exists(path) && std::filesystem::is_regular_file(path) && access(path.c_str(), X_OK) == 0;
 }
 vector<string> splitPath(string &path)
 {
