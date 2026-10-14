@@ -63,13 +63,13 @@ vector<string> splitPath(string &path)
 }
 std::string checkingPathbyCommand(const std::string&path)
 {
-  const string* enviormentPath = std::getenv("PATH");
+  const char* enviormentPath = std::getenv("PATH");
   if(enviormentPath == nullptr)
   {
     return "not found";
   }
   //PATH="/usr/bin:/usr/local/bin:$PATH"
-  string paths = "/usr/bin:/usr/local/bin:" + enviormentPath;
+  string paths = "/usr/bin:/usr/local/bin:" + string(enviormentPath);
   auto dirs = splitPath(paths);
   string candidate;
      for(const string& dir : dirs)
