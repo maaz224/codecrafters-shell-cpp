@@ -189,7 +189,7 @@ int main() {
        if(filesystem::is_directory(remaining_text))
       {
         filesystem::current_path(remaining_text);
-        cout << oldPath << std::endl;
+      
       }
       else
       {
