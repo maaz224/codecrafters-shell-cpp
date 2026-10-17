@@ -143,7 +143,7 @@ int main() {
     
          string executableByPath = checkingPathbyCommand(result[0]);
          vector<char*> argv; 
-         int count = 0' 
+         int count = 0; 
          for(int i = 0; i < result.size(); i++)
          {
            argv.push_back(result[i].data());
