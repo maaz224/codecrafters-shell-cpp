@@ -24,6 +24,7 @@ using namespace std;
       if(cmd == "START") return Command::START;
       if(cmd == "STOP") return Command::STOP;
       if(cmd == "PAUSE") return Command::PAUSE;
+      if(cmd == "pwd" || cmd == " pwd") return Command::PWD; 
       if(cmd == "exit" || cmd == " exit") return Command::EXIT;
       if(cmd == "echo" || cmd == " echo") return Command::ECHO;
       if(cmd == "type") return Command::TYPE;
@@ -174,7 +175,11 @@ int main() {
       string remaining_text = input.substr(i + 1);
       cout << remaining_text << "\n";
   }
-if(getCommandType(output) == Command::TYPE)
+  if(getCommandType(output) == Command::PWD)
+    {
+      cout << filesystem::current_path(); 
+    }
+  if(getCommandType(output) == Command::TYPE)
   {
       string remaining_text = input.substr(i + 1);
       if(getCommandType(remaining_text) == Command::ECHO)
