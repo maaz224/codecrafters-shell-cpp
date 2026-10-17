@@ -188,7 +188,7 @@ int main() {
       string oldPath = filesystem::current_path().string();
        if(filesystem::is_directory(remaining_text))
       {
-        filesystem::rename(oldPath, executableByPath);
+        filesystem::rename(oldPath, remaining_text);
       }
       else
       {
