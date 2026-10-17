@@ -178,7 +178,7 @@ int main() {
   }
   if(getCommandType(output) == Command::PWD)
     {
-      cout << filesystem::current_path() << std::endl;;
+      cout << filesystem::current_path().string() << std::endl;;
     }
   if(getCommandType(output) == Command::TYPE)
   {
