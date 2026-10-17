@@ -17,6 +17,7 @@ using namespace std;
       TYPE,
       EXIT,
       PWD,
+      CD, 
       UNKNOWN
   };
 
@@ -25,7 +26,8 @@ using namespace std;
       if(cmd == "START") return Command::START;
       if(cmd == "STOP") return Command::STOP;
       if(cmd == "PAUSE") return Command::PAUSE;
-      if(cmd == "pwd" || cmd == " pwd") return Command::PWD; 
+      if(cmd == "pwd" || cmd == " pwd") return Command::PWD;
+      if(cmd == "cd" || cmd == " cd") return Command::CD;
       if(cmd == "exit" || cmd == " exit") return Command::EXIT;
       if(cmd == "echo" || cmd == " echo") return Command::ECHO;
       if(cmd == "type") return Command::TYPE;
@@ -179,6 +181,19 @@ int main() {
   if(getCommandType(output) == Command::PWD)
     {
       cout << filesystem::current_path().string() << std::endl;;
+    }
+  if(getCommandType(output) == Command::CD)
+    {
+      string executableByPath = checkingPathbyCommand(remaining_text);
+     string oldPath = filesystem::current_path().string()
+       if(filesystem::is_directory(executableByPath))
+      {
+        filesystem::rename(oldPath, executableByPath);
+      }
+      else
+      {
+        cout << oldPath << " No such file or directory" << std::endl;; 
+      }
     }
   if(getCommandType(output) == Command::TYPE)
   {
