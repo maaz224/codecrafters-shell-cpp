@@ -33,6 +33,36 @@ bool isExecutable(const std::string&path)
 {
   return std::filesystem::exists(path) && std::filesystem::is_regular_file(path) && access(path.c_str(), X_OK) == 0;
 }
+
+vector<string> splitPathByInput(string &input, char splitter)
+{
+      vector<std::string> result;
+      string current;
+      for(int i = 0; i < input.length(); i++)
+      {
+        if(input[i] == splitter)
+        {
+          if(!current.empty())
+          {
+            result.push_back(current);
+            current.clear();
+          }
+
+        }
+        else
+          {
+            current += input[i];
+          }
+       
+      }
+        if(!current.empty())
+        {
+          result.push_back(current);
+        }
+
+      return result; 
+}
+
 vector<string> splitPath(string &path)
 {
   std::vector<std::string> result;
@@ -100,6 +130,7 @@ int main() {
   string output;
   // TODO: Uncomment the code below to pass the first stage
  std::getline(std::cin, input);
+ vector<string> result = splitPathByInput(input, ' ');
  int i = 0;
   for(; i < input.length() && input[i] != ' '; i++)
   {
@@ -137,8 +168,18 @@ if(getCommandType(output) == Command::TYPE)
       }
       if( getCommandType(remaining_text) == Command::UNKNOWN )
       {
-         string result = checkingPathbyCommand(remaining_text);
-         cout << remaining_text << " " << result << endl;  
+        
+         string executableByPath = checkingPathbyCommand(result[0]);
+         vector<char*> argv; 
+         for(int i = 0; i < result.size(), i++)
+         {
+           argv.push_back(result[i].data());
+            
+         }
+         argv.push_back(nullptr);
+         execv(executableByPath.c_str(), argv.data());
+
+         cout << remaining_text << " " << executableByPath << endl;  
       }
 
   }
