@@ -149,7 +149,7 @@ int main() {
            argv.push_back(result[i].data());
            count++;
          }
-         argv.push_backback(nullptr);
+         argv.push_back(nullptr);
       if(isExecutable(executableByPath))
       {
          execv(executableByPath.c_str(), argv.data());
