@@ -6,6 +6,7 @@
 #include <unistd.h>
 #include <ranges>
 #include <string_view>
+#include <sys/wait.h>
 using namespace std;
   enum class Command
   {
@@ -152,8 +153,15 @@ int main() {
          argv.push_back(nullptr);
       if(isExecutable(executableByPath))
       {
+        pid_t pid =fork();
+        if(pid == 0)
+        {
          execv(executableByPath.c_str(), argv.data());
-         cout << "Program was passed" << " " << count << " (including program name)" << std::endl;;
+        }
+        else if (pid > 0)
+        {
+          waitpid(pid, nullptr, 0);
+        }
 
       }
       else
@@ -189,14 +197,15 @@ if(getCommandType(output) == Command::TYPE)
         
          string executableByPath = checkingPathbyCommand(output);
      
-         if (executableByPath == "not found") 
-          {
+          if (executableByPath == "not found") 
+           {
              cout << remaining_text << ": not found\n"; 
-          }              
-         else 
-          {
-    cout << remaining_text << " is " << executableByPath << '\n';
-          }
+           }              
+          else 
+           {
+            cout << remaining_text << " is " << executableByPath << '\n';
+           }
+
       }
 
   }
