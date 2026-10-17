@@ -139,9 +139,27 @@ int main() {
  
  
   if( getCommandType(output) == Command::UNKNOWN )
-  {
-              std::cout << input << ": command not found" << std::endl;
+  { 
+    
+         string executableByPath = checkingPathbyCommand(result[0]);
+         vector<char*> argv; 
+         int count; 
+         for(int i = 0; i < result.size(); i++)
+         {
+           argv.push_back(result[i].data());
+           count++;
+         }
+         argv.push_backback(nullptr);
+      if(isExecutable(executableByPath))
+      {
+         execv(executableByPath.c_str(), argv.data());
+         cout << "Program was passed" << " " << count << " (including program name)"
 
+      }
+      else
+      {
+         std::cout << input << ": command not found" << std::endl;
+      }
   }
   if(getCommandType(output) == Command::ECHO)
   {
@@ -169,16 +187,8 @@ if(getCommandType(output) == Command::TYPE)
       if( getCommandType(remaining_text) == Command::UNKNOWN )
       {
         
-         string executableByPath = checkingPathbyCommand(result[0]);
-         vector<char*> argv; 
-         for(int i = 0; i < result.size(); i++)
-         {
-           argv.push_back(result[i].data());
-            
-         }
-         argv.push_back(nullptr);
-         execv(executableByPath.c_str(), argv.data());
-
+         string executableByPath = checkingPathbyCommand(output);
+     
          cout << remaining_text << " " << executableByPath << endl;  
       }
 
