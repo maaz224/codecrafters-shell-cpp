@@ -188,6 +188,11 @@ int main() {
    
         cout << remaining_text << " is a shell builtin" << std::endl;;
       }
+       if(getCommandType(remaining_text) == Command::PWD)
+      {
+   
+        cout << remaining_text << " is a shell builtin" << std::endl;;
+      }
        if(getCommandType(remaining_text) == Command::EXIT)
       {
    
