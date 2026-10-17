@@ -195,7 +195,7 @@ if(getCommandType(output) == Command::TYPE)
       if( getCommandType(remaining_text) == Command::UNKNOWN )
       {
         
-         string executableByPath = checkingPathbyCommand(output);
+         string executableByPath = checkingPathbyCommand(remaining_text);
      
           if (executableByPath == "not found") 
            {
