@@ -153,7 +153,7 @@ int main() {
       if(isExecutable(executableByPath))
       {
          execv(executableByPath.c_str(), argv.data());
-         cout << "Program was passed" << " " << count << " (including program name)"
+         cout << "Program was passed" << " " << count << " (including program name)" << std::end1;;
 
       }
       else
