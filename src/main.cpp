@@ -193,7 +193,7 @@ int main() {
       }
       else
       {
-        cout << output << ": " << remaining_text << " No such file or directory:" << std::endl;; 
+        cout << output << ": " << remaining_text << ";"<< "No such file or directory" << std::endl;; 
       }
     }
   if(getCommandType(output) == Command::TYPE)
