@@ -185,7 +185,7 @@ int main() {
   if(getCommandType(output) == Command::CD)
     {
       string remaining_text = input.substr(i + 1); 
-      string oldPath = filesystem::current_path().string();
+      string oldPath = filesystem::current_path();
        if(filesystem::is_directory(remaining_text))
       {
         filesystem::rename(oldPath, remaining_text);
