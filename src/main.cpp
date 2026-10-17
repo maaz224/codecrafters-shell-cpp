@@ -184,7 +184,7 @@ int main() {
     }
   if(getCommandType(output) == Command::CD)
     {
-      //string remaining_text = input.substr(i + 1);
+      string remaining_text = input.substr(i + 1);
       string executableByPath = checkingPathbyCommand(remaining_text);
       string oldPath = filesystem::current_path().string();
        if(filesystem::is_directory(executableByPath))
@@ -193,7 +193,7 @@ int main() {
       }
       else
       {
-        cout << oldPath << " No such file or directory" << std::endl;; 
+        cout << executableByPath << " No such file or directory" << std::endl;; 
       }
     }
   if(getCommandType(output) == Command::TYPE)
