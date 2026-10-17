@@ -16,6 +16,7 @@ using namespace std;
       ECHO,
       TYPE,
       EXIT,
+      PWD,
       UNKNOWN
   };
 
