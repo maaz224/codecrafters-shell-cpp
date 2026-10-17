@@ -109,7 +109,7 @@ std::string checkingPathbyCommand(const std::string&path)
          candidate = dir + "/" + path;
       if(isExecutable(candidate))
        {
-         return "is " + candidate;
+         return candidate;
        }
 
        }
@@ -143,7 +143,7 @@ int main() {
     
          string executableByPath = checkingPathbyCommand(result[0]);
          vector<char*> argv; 
-         int count; 
+         int count = 0' 
          for(int i = 0; i < result.size(); i++)
          {
            argv.push_back(result[i].data());
@@ -189,7 +189,14 @@ if(getCommandType(output) == Command::TYPE)
         
          string executableByPath = checkingPathbyCommand(output);
      
-         cout << remaining_text << " " << executableByPath << endl;  
+         if (executableByPath == "not found") 
+          {
+             cout << remaining_text << ": not found\n"; 
+          }              
+         else 
+          {
+    cout << remaining_text << " is " << executableByPath << '\n';
+          }
       }
 
   }
