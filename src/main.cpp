@@ -186,7 +186,12 @@ int main() {
     {
       string remaining_text = input.substr(i + 1); 
       string oldPath = filesystem::current_path();
-       if(filesystem::is_directory(remaining_text))
+       if(remaining_text == "~")
+      {
+         filesystem::current_path(oldPath);
+   
+      }
+      else if(filesystem::is_directory(remaining_text))
       {
         filesystem::current_path(remaining_text);
       
