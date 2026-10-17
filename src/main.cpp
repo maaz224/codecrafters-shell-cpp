@@ -171,7 +171,7 @@ if(getCommandType(output) == Command::TYPE)
         
          string executableByPath = checkingPathbyCommand(result[0]);
          vector<char*> argv; 
-         for(int i = 0; i < result.size(), i++)
+         for(int i = 0; i < result.size(); i++)
          {
            argv.push_back(result[i].data());
             
