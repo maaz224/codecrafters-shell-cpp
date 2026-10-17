@@ -184,8 +184,9 @@ int main() {
     }
   if(getCommandType(output) == Command::CD)
     {
+      string remaining_text = input.substr(i + 1);
       string executableByPath = checkingPathbyCommand(remaining_text);
-     string oldPath = filesystem::current_path().string()
+      string oldPath = filesystem::current_path().string();
        if(filesystem::is_directory(executableByPath))
       {
         filesystem::rename(oldPath, executableByPath);
