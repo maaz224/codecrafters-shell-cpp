@@ -181,7 +181,7 @@ int main() {
       {
         if( remaining_text[i] != "'")
         {
-          textWihtoutParenthesis.push_back(remaining_text);
+          textWihtoutParenthesis.push_back(remaining_text[i]);
         }
       
         else 
