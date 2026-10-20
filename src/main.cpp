@@ -185,7 +185,7 @@ int main() {
   if(getCommandType(output) == Command::CD)
     {
       string remaining_text = input.substr(i + 1); 
-      string oldPath = filesystem::current_path();
+      string oldPath = std::getenv("HOME");
        if(remaining_text == "~")
       {
          filesystem::current_path(oldPath);
