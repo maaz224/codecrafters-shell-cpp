@@ -176,7 +176,21 @@ int main() {
   if(getCommandType(output) == Command::ECHO)
   {
       string remaining_text = input.substr(i + 1);
-      cout << remaining_text << "\n";
+      string textWihtoutParenthesis = "";
+      for(int i = 0; i < remaining_text.size(); i++)
+      {
+        if( remaining_text[i] != "'")
+        {
+          textWihtoutParenthesis.push_back(remaining_text);
+        }
+      
+        else 
+        {
+          cout << remaining_text << "\n";
+        }
+
+      }
+      cout << textWihtoutParenthesis << "\n";
   }
   if(getCommandType(output) == Command::PWD)
     {
