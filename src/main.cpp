@@ -186,7 +186,7 @@ int main() {
       
         else 
         {
-          cout << remaining_text << "\n";
+          cout << textWihtoutParenthesis << "\n";
         }
 
       }
