@@ -179,7 +179,7 @@ int main() {
       string textWihtoutParenthesis = "";
       for(int i = 0; i < remaining_text.size(); i++)
       {
-        if( remaining_text[i] != "'")
+        if( remaining_text[i] != '')
         {
           textWihtoutParenthesis.push_back(remaining_text[i]);
         }
