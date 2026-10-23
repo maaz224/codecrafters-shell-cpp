@@ -175,20 +175,16 @@ int main() {
   }
   if(getCommandType(output) == Command::ECHO)
   {
-      vector<string> remaining_text = input.substr(i + 1);
+      string remaining_text = input.substr(i + 1);
       string textWihtoutParenthesis;
       string current; 
       for(size_t i = 0; i < remaining_text.size(); i++)
 
       {
-        if(!current.empty())
+       
+        if(remaining_text[i] != '\'')
         {
-          textWihtoutParenthesis.push_back(current);
-          current.clear();
-        }
-          else if(remaining_text[i] != '\'')
-        {
-          current += remaining_text[i];
+         textWihtoutParenthesis.push_back(remaining_text[i]) 
         }
       }
       cout << textWihtoutParenthesis << "\n";
