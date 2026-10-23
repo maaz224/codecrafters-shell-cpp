@@ -184,7 +184,7 @@ int main() {
        
         if(remaining_text[i] != '\'')
         {
-         textWihtoutParenthesis.push_back(remaining_text[i]) 
+         textWihtoutParenthesis.push_back(remaining_text[i]); 
         }
       }
       cout << textWihtoutParenthesis << "\n";
