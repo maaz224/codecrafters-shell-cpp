@@ -187,6 +187,10 @@ int main() {
          {
          textWihtoutParenthesis.push_back(remaining_text[i]); 
          }
+          else
+        {
+            textWihtoutParenthesis.push_back(' ');
+          }
         } 
         
       
