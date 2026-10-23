@@ -177,6 +177,7 @@ int main() {
   {
       string remaining_text = input.substr(i + 1);
       string textWihtoutParenthesis;
+      string current; 
       for(size_t i = 0; i < remaining_text.size(); i++)
 
       {
@@ -184,8 +185,12 @@ int main() {
         {
           textWihtoutParenthesis.push_back(remaining_text[i]);
         }
+          else 
+        {
+          current += remaining_text[i];
+        }
       }
-      cout << remaining_text << "\n";
+      cout << textWihtoutParenthesis << "\n";
   }
   if(getCommandType(output) == Command::PWD)
     {
