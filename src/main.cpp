@@ -181,12 +181,12 @@ int main() {
       for(size_t i = 0; i < remaining_text.size(); i++)
 
       {
-        if( remaining_text[i] != '\'')
+        if(!current.empty())
         {
           textWihtoutParenthesis.push_back(current);
           current.clear();
         }
-          else 
+          else if(remaining_text[i] != '\'')
         {
           current += remaining_text[i];
         }
