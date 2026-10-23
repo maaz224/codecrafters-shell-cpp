@@ -177,7 +177,8 @@ int main() {
   {
       string remaining_text = input.substr(i + 1);
       string textWihtoutParenthesis;
-      for(int i = 0; i < remaining_text.length(); i++)
+      for(size_t i = 0; i < remaining_text.size(); i++)
+
       {
         if( remaining_text[i] != '\'')
         {
