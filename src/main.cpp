@@ -175,7 +175,7 @@ int main() {
   }
   if(getCommandType(output) == Command::ECHO)
   {
-      string remaining_text = input.substr(i + 1);
+      vector<string> remaining_text = input.substr(i + 1);
       string textWihtoutParenthesis;
       string current; 
       for(size_t i = 0; i < remaining_text.size(); i++)
