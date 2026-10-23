@@ -184,14 +184,8 @@ int main() {
         {
           textWihtoutParenthesis.push_back(remaining_text[i]);
         }
-      
-        else 
-        {
-          cout << textWihtoutParenthesis << "\n";
-        }
-
       }
-      cout << textWihtoutParenthesis << "\n";
+      cout << remaining_text << "\n";
   }
   if(getCommandType(output) == Command::PWD)
     {
