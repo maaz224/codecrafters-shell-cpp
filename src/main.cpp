@@ -185,27 +185,17 @@ int main() {
       
       {
        
-        if(remaining_text[i] == '\'' )
+        if(remaining_text[i] == '\'' && insideDoubleQuotes == false )
          {
            insideSingleQuotes = !insideSingleQuotes; //becomes true  
          }
-        if(remaining_text[i] == '"')
+         else if(remaining_text[i] == '"' && insideSingleQuotes == false)
          {
            insideDoubleQuotes = !insideDoubleQuotes;           
          }
-          else if(insideSingleQuotes == true)
+          else if(insideSingleQuotes == true || insideSingleQuotes == false)
         {
-          if(remaining_text[i] != '\'' || remaining_text[i] != '"')
-          {
-            textWihtoutParenthesis.push_back(remaining_text[i]);
-          }
-         }
-          else if(insideDoubleQuotes == true)
-        {
-          if(remaining_text[i] !='\'' || remaining_text[i] != '"')
-          {
-            textWihtoutParenthesis.push_back(remaining_text[i]);
-          }
+          textWihtoutParenthesis.push_back(remaining_text[i]);
         }
         
         
