@@ -186,15 +186,15 @@ int main() {
        
         if(remaining_text[i] == '\'')
          {
-           insideSingleQuotes = !insideSingleQuotes; 
+           insideSingleQuotes = !insideSingleQuotes; //becomes true  
          }
-          else
+          else if(insideSingleQuotes == true)
         {
-          if(insideSingleQuotes == true)
-          {
+          
             textWihtoutParenthesis.push_back(remaining_text[i]);
-          }  
+     
          }
+        
         
         
       
