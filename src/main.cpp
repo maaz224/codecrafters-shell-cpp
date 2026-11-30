@@ -179,16 +179,21 @@ int main() {
       string textWihtoutParenthesis;
       string current; 
       bool insideSingleQuotes = false;
+      bool insideDoubleQuotes = false; 
       for(size_t i = 0; i < remaining_text.size(); i++)
 
       
       {
        
-        if(remaining_text[i] == '\'' || remaining_text[i] == '"')
+        if(remaining_text[i] == '\'' )
          {
            insideSingleQuotes = !insideSingleQuotes; //becomes true  
          }
-          else if(insideSingleQuotes == true)
+        if(remaining_text[i] == '"')
+         {
+           insideDoubleQuotes = !insideDoubleQuotes;           
+         }
+          else if(insideSingleQuotes == true || insideDoubleQuotes == true)
         {
           
             textWihtoutParenthesis.push_back(remaining_text[i]);
