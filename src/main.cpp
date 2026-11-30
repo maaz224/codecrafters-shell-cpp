@@ -193,11 +193,23 @@ int main() {
          {
            insideDoubleQuotes = !insideDoubleQuotes;           
          }
-          else if(insideSingleQuotes == true || insideSingleQuotes == false)
+          else if(insideSingleQuotes == true || insideDoubleQuotesQuotes == true)
         {
           textWihtoutParenthesis.push_back(remaining_text[i]);
         }
-        
+          else {
+          if(remaining_text == ' ')
+          {
+            if(!textWihtoutParenthesis.empty() && textWihtoutParenthesis.back() != ' ')
+            {
+              textWihtoutParenthesis.push_back(' ');
+            }
+            else
+            {
+              textWihtoutParenthesis.push_back(remaining_text[i]);
+            }
+          }
+        }
         
         
       
