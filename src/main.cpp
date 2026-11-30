@@ -184,7 +184,7 @@ int main() {
       
       {
        
-        if(remaining_text[i] == '\'')
+        if(remaining_text[i] == '\'' || remaining_text[i] == '"')
          {
            insideSingleQuotes = !insideSingleQuotes; //becomes true  
          }
