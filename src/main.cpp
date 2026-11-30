@@ -193,12 +193,16 @@ int main() {
          {
            insideDoubleQuotes = !insideDoubleQuotes;           
          }
-          else if(insideSingleQuotes == true || insideDoubleQuotes == true)
+          else if(insideSingleQuotes == true)
         {
           
             textWihtoutParenthesis.push_back(remaining_text[i]);
      
          }
+          else if(insideDoubleQuotes == true)
+        {
+          textWihtoutParenthesis.push_back(remaining_text[i]);
+        }
         
         
         
