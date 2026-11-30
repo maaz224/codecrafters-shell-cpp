@@ -178,7 +178,7 @@ int main() {
       string remaining_text = input.substr(i + 1);
       string textWihtoutParenthesis;
       string current; 
-      bool insideSingleQuotes = false
+      bool insideSingleQuotes = false;
       for(size_t i = 0; i < remaining_text.size(); i++)
 
       
