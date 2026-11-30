@@ -197,8 +197,9 @@ int main() {
         {
           textWihtoutParenthesis.push_back(remaining_text[i]);
         }
-          else {
-          if(remaining_text == ' ')
+         else 
+         {
+          if(remaining_text[i] == ' ')
           {
             if(!textWihtoutParenthesis.empty() && textWihtoutParenthesis.back() != ' ')
             {
@@ -210,7 +211,7 @@ int main() {
               textWihtoutParenthesis.push_back(remaining_text[i]);
             }
           
-        }
+         }
         
         
       
