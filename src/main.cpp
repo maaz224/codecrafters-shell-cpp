@@ -38,7 +38,43 @@ bool isExecutable(const std::string&path)
 {
   return std::filesystem::exists(path) && std::filesystem::is_regular_file(path) && access(path.c_str(), X_OK) == 0;
 }
+vector<string> parseInput(const string& input) {
+    vector<string> result;
+    string current;
+    bool insideSingleQuotes = false;
+    bool insideDoubleQuotes = false;
+    bool inToken = false; // Handles empty quotes like ''
 
+    for (size_t i = 0; i < input.length(); i++) {
+        char c = input[i];
+
+        if (c == '\'' && !insideDoubleQuotes) {
+            insideSingleQuotes = !insideSingleQuotes;
+            inToken = true;
+        } 
+        else if (c == '"' && !insideSingleQuotes) {
+            insideDoubleQuotes = !insideDoubleQuotes;
+            inToken = true;
+        } 
+        else if (c == ' ' && !insideSingleQuotes && !insideDoubleQuotes) {
+            if (inToken) {
+                result.push_back(current);
+                current.clear();
+                inToken = false;
+            }
+        } 
+        else {
+            current.push_back(c);
+            inToken = true;
+        }
+    }
+
+    if (inToken) {
+        result.push_back(current);
+    }
+
+    return result;
+}
 vector<string> splitPathByInput(string &input, char splitter)
 {
       vector<std::string> result;
@@ -135,7 +171,7 @@ int main() {
   string output;
   // TODO: Uncomment the code below to pass the first stage
  std::getline(std::cin, input);
- vector<string> result = splitPathByInput(input, ' ');
+ vector<string> result = parseInput(input);
  int i = 0;
   for(; i < input.length() && input[i] != ' '; i++)
   {
