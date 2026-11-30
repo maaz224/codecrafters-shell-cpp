@@ -195,13 +195,13 @@ int main() {
          }
           else if(insideSingleQuotes == true)
         {
-          if(remaining_text[i] !='\'' || remaining_text != '"') 
+          if(remaining_text[i] != '\'' || remaining_text[i] != '"') 
             textWihtoutParenthesis.push_back(remaining_text[i]);
      
          }
           else if(insideDoubleQuotes == true)
         {
-          if(remaining_text[i] !='\'' || remaining_text != '"') 
+          if(remaining_text[i] !='\'' || remaining_text[i] != '"') 
             textWihtoutParenthesis.push_back(remaining_text[i]);
      
         }
