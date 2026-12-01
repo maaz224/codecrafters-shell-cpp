@@ -239,7 +239,7 @@ int main() {
                                     isSlashinsideQuotes = !isSlashinsideQuotes;
                        }
                      }
-                 }
+                 
               if(isSlashinsideQuotes)
                 {
                    cout << copyStringResult;
@@ -247,6 +247,7 @@ int main() {
               else
               {
                cout << result[j];
+
               }
             }
 
