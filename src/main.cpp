@@ -47,8 +47,13 @@ vector<string> parseInput(const string& input) {
 
     for (size_t i = 0; i < input.length(); i++) {
         char c = input[i];
-
-        if (c == '\'' && !insideDoubleQuotes) {
+       if(c == '\\' && !insideSingleQuotes && insideDoubleQuotes && input[i+1] != '\0')
+      {
+      //pushing the next character actually 
+          current.push_back(input[++i]);
+          inToken = true; 
+      }
+       else if (c == '\'' && !insideDoubleQuotes) {
             insideSingleQuotes = !insideSingleQuotes;
             inToken = true;
         } 
@@ -210,63 +215,21 @@ int main() {
       }
   }
   if(getCommandType(output) == Command::ECHO)
-  {
-      string remaining_text = input.substr(i + 1);
-      string textWihtoutParenthesis;
-      string current; 
-      bool insideSingleQuotes = false;
-      bool insideDoubleQuotes = false;
-      bool insideBackSlash = false; 
-      for(size_t i = 0; i < remaining_text.size(); i++)
-
-      
-      {
-       
-        if(remaining_text[i] == '\'' && insideDoubleQuotes == false )
-         {
-           insideSingleQuotes = !insideSingleQuotes; //becomes true  
-         }
-         else if(remaining_text[i] == '"' && insideSingleQuotes == false)
-         {
-           insideDoubleQuotes = !insideDoubleQuotes;           
-         }
-          else if(insideSingleQuotes == true || insideDoubleQuotes == true)
-        {
-          textWihtoutParenthesis.push_back(remaining_text[i]);
-        }
-        else if (remaining_text[i] == '\\' && insideSingleQuotes == false )
-        {
-          textWihtoutParenthesis.push_back(' '); 
-        }
-        else if (remaining_text[i] == '\\' && insideSingleQuotes == true)
-        {
-          insideBackSlash = !insideBackSlash; 
-        }
-        else if (remaining_text[i] == '\\' && insideSingleQuotes == true)
-        {
-          textWihtoutParenthesis.push_back(remaining_text[i]);
-        }
-         else 
-         {
-          if(remaining_text[i] == ' ')
-          {
-            if(!textWihtoutParenthesis.empty() && textWihtoutParenthesis.back() != ' ')
+     {
+              
+        for(int j = 1; j < result.size(); j++)
             {
-              textWihtoutParenthesis.push_back(' ');
+        //the result[0] ctonains command echo , like echo hello world result [0] = command, result[1] == hello result[2] == world
+                if(j  > 1)
+                {
+                  cout << ' ';
+                }
+               cout << result[j];
             }
-          }
-            else
-            {
-              textWihtoutParenthesis.push_back(remaining_text[i]);
-            }
-          
-         }
-        
-        
       
          
       }
-      cout << textWihtoutParenthesis << "\n";
+      cout << "\n";
   }
   if(getCommandType(output) == Command::PWD)
     {
