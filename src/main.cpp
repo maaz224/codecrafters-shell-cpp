@@ -53,22 +53,13 @@ vector<string> parseInput(const string& input) {
           current.push_back(input[++i]);
           inToken = true; 
       }
-       else if (c == '\\' & input[i+1] == '\\' && insideSingleQuotes)
-        {
-          current.push_back(input[++i]);
-        }
-        else if (c =='\\' && insideDoubleQuotes)
-         {
-           current.push_back(input[i++]);
-         }
-        else if (c=='\\' && !insideDoubleQuotes)
-        {
-          current.push_back(input[++i]);
-        } 
-        else if (c == '\\' && input[i+1] == '\\' && insideDoubleQuotes)
-        {
-          current.push_back(input[++i]);
-        }
+       
+    else if (c == '\\' && insideDoubleQuotes
+         && (input[i + 1] == '"' || input[i + 1] == '\\'
+             || input[i + 1] == '$' || input[i + 1] == '`')) {
+    current.push_back(input[++i]);
+    inToken = true;
+      }
        else if (c == '\'' && !insideDoubleQuotes) {
             insideSingleQuotes = !insideSingleQuotes;
             inToken = true;
@@ -242,33 +233,12 @@ int main() {
                   cout << ' ';
                 }
                 
-                
-                     string copy = result[1];
-                     for(int i = 0; i < copy.length(); i++)
-                     {
-                        if(copy[i] == '\'' && copy[i+1] =='\'')
-                        {
-                                 isSlashinsideQuotes = !isSlashinsideQuotes;
-                                 
-                        }
-                        else
-                       {
-                         copyStringResult.push_back(copy[i]);
-                       }
-                     }
-                 
-              if(isSlashinsideQuotes)
-                {
-                   cout << copyStringResult;
-                }
-              else
-              {
-               cout << result[j];
+                cout << result[j];
 
               }
             }
 
-        cout << "\n";   
+              cout << "\n";   
       }
         
   if(getCommandType(output) == Command::PWD)
