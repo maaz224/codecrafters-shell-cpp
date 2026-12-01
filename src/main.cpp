@@ -7,6 +7,7 @@
 #include <ranges>
 #include <string_view>
 #include <sys/wait.h>
+#include <fstream>
 using namespace std;
   enum class Command
   {
@@ -38,6 +39,42 @@ bool isExecutable(const std::string&path)
 {
   return std::filesystem::exists(path) && std::filesystem::is_regular_file(path) && access(path.c_str(), X_OK) == 0;
 }
+void stdOut(const string& cleanedInput)
+{
+  string filename;
+  string writeFile; 
+   for(int i = 0; i < cleanedInput.length(); i++)
+    char c = cleanedInput[i];
+    {
+      if(c == '>' && cleanedInput[i+1] == ' ')
+       {
+         i = i +2; 
+         for(int j = i; j < cleanedInput.length(); j++ )
+          {
+             filename.push_back(cleanedInput[j]);
+          }
+       }
+    for(int k = 0; k < cleanedInput.length(); k++)
+     {
+      if(cleanedInput[i] == '>')
+       {
+          break; 
+       }
+      else
+     { 
+       writeFile.push_back[cleanedInput[k]];
+      }  
+     }
+    }
+
+  string currentPath = filesystem::current_path().string();
+  string currentPathWFile = currentPath + "/" + filename;  
+  std::ofstream file(filename);
+  if(access(currentPathWFile, R_OK ) == 0 )
+  {
+     file << writeFile << "\n";
+  }
+}
 vector<string> parseInput(const string& input) {
     vector<string> result;
     string current;
@@ -54,11 +91,9 @@ vector<string> parseInput(const string& input) {
           inToken = true; 
       }
        
-    else if (c == '\\' && insideDoubleQuotes
-         && (input[i + 1] == '"' || input[i + 1] == '\\'
-             || input[i + 1] == '$' || input[i + 1] == '`')) {
-    current.push_back(input[++i]);
-    inToken = true;
+      else if (c == '\\' && insideDoubleQuotes && (input[i + 1] == '"' || input[i + 1] == '\\' || input[i + 1] == '$' || input[i + 1] == '`')) {
+            current.push_back(input[++i]);
+            inToken = true;
       }
        else if (c == '\'' && !insideDoubleQuotes) {
             insideSingleQuotes = !insideSingleQuotes;
