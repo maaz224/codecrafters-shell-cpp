@@ -57,10 +57,14 @@ vector<string> parseInput(const string& input) {
         {
           current.push_back(input[++i]);
         }
-        else if (c =='\\' && insideDoubleQuotes || c=='\\' && !insideDoubleQuotes)
+        else if (c =='\\' && insideDoubleQuotes)
          {
            current.push_back(input[i++]);
          }
+        else if (c=='\\' && !insideDoubleQuotes)
+        {
+          current.push_back(input[++i]);
+        } 
         else if (c == '\\' && input[i+1] == '\\' && insideDoubleQuotes)
         {
           current.push_back(input[++i]);
