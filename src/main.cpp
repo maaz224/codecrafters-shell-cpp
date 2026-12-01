@@ -54,6 +54,7 @@ void stdOut(const string& cleanedInput)
              filename.push_back(cleanedInput[j]);
           }
        }
+    }
     for(int k = 0; k < cleanedInput.length(); k++)
      {
       if(cleanedInput[i] == '>')
@@ -65,8 +66,7 @@ void stdOut(const string& cleanedInput)
        writeFile.push_back[cleanedInput[k]];
       }  
      }
-    }
-
+  }
   string currentPath = filesystem::current_path().string();
   string currentPathWFile = currentPath + "/" + filename;  
   std::ofstream file(filename);
@@ -271,6 +271,7 @@ int main() {
                 cout << result[j];
 
               }
+         stdOut(result[1]);
             
 
               cout << "\n";   
