@@ -216,7 +216,8 @@ int main() {
   }
   if(getCommandType(output) == Command::ECHO)
      {
-              
+        string copyStringResult; 
+        bool isSlashinsideQuotes = false; 
         for(int j = 1; j < result.size(); j++)
             {
         //the result[0] ctonains command echo , like echo hello world result [0] = command, result[1] == hello result[2] == world
@@ -224,7 +225,29 @@ int main() {
                 {
                   cout << ' ';
                 }
+                
+                
+                     string copy = result[1];
+                     for(int i = 0; i < copy.length(); i++)
+                     {
+                        if(copy[i] != '\'' && copy[i+1] !='\'')
+                        {
+                                 copyStringResult.push_back(copy[i]);
+                        }
+                        else
+                       {
+                                    isSlashinsideQuotes = !isSlashinsideQuotes;
+                       }
+                     }
+                 }
+              if(isSlashinsideQuotes)
+                {
+                   cout << copyStringResult;
+                }
+              else
+              {
                cout << result[j];
+              }
             }
 
         cout << "\n";   
