@@ -267,7 +267,7 @@ int main() {
          
       }
       cout << textWihtoutParenthesis << "\n";
-  }vector<string> result = parseInput(input);
+  }
   if(getCommandType(output) == Command::PWD)
     {
       cout << filesystem::current_path().string() << std::endl;;
