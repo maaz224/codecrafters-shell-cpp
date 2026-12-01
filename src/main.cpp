@@ -53,6 +53,10 @@ vector<string> parseInput(const string& input) {
           current.push_back(input[++i]);
           inToken = true; 
       }
+       else if (c == '\\' & input[i+1] == '\\' && insideSingleQuotes)
+        {
+          current.push_back(input[++i]);
+        }
        else if (c == '\'' && !insideDoubleQuotes) {
             insideSingleQuotes = !insideSingleQuotes;
             inToken = true;
