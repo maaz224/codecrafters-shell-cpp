@@ -234,7 +234,7 @@ int main() {
         {
           textWihtoutParenthesis.push_back(remaining_text[i]);
         }
-        else if (remaining_text_[i] == '\\' && insideSingleQuotes == false )
+        else if (remaining_text[i] == '\\' && insideSingleQuotes == false )
         {
           textWihtoutParenthesis.push_back(' '); 
         }
