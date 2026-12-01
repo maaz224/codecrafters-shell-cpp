@@ -215,7 +215,8 @@ int main() {
       string textWihtoutParenthesis;
       string current; 
       bool insideSingleQuotes = false;
-      bool insideDoubleQuotes = false; 
+      bool insideDoubleQuotes = false;
+      bool insideBackSlash = false; 
       for(size_t i = 0; i < remaining_text.size(); i++)
 
       
@@ -230,6 +231,18 @@ int main() {
            insideDoubleQuotes = !insideDoubleQuotes;           
          }
           else if(insideSingleQuotes == true || insideDoubleQuotes == true)
+        {
+          textWihtoutParenthesis.push_back(remaining_text[i]);
+        }
+        else if (remaining_text_[i] == '\\' && insideSingleQuotes == false )
+        {
+          textWihtoutParenthesis.push_back(' '); 
+        }
+        else if (remaining_text[i] == '\\' && insideSingleQuotes == true)
+        {
+          insideBackSlash = !insideBackSlash; 
+        }
+        else if (remaining_text[i] == '\\' && insideSingleQuotes == true)
         {
           textWihtoutParenthesis.push_back(remaining_text[i]);
         }
@@ -254,7 +267,7 @@ int main() {
          
       }
       cout << textWihtoutParenthesis << "\n";
-  }
+  }vector<string> result = parseInput(input);
   if(getCommandType(output) == Command::PWD)
     {
       cout << filesystem::current_path().string() << std::endl;;
