@@ -230,13 +230,14 @@ int main() {
                      string copy = result[1];
                      for(int i = 0; i < copy.length(); i++)
                      {
-                        if(copy[i] != '\'' && copy[i+1] !='\'')
+                        if(copy[i] == '\'' && copy[i+1] =='\'')
                         {
-                                 copyStringResult.push_back(copy[i]);
+                                 isSlashinsideQuotes = !isSlashinsideQuotes;
+                                 
                         }
                         else
                        {
-                                    isSlashinsideQuotes = !isSlashinsideQuotes;
+                         copyStringResult.push_back(copy[i]);
                        }
                      }
                  
