@@ -226,11 +226,10 @@ int main() {
                 }
                cout << result[j];
             }
-      
-         
+
+        cout << "\n";   
       }
-      cout << "\n";
-  }
+        
   if(getCommandType(output) == Command::PWD)
     {
       cout << filesystem::current_path().string() << std::endl;;
