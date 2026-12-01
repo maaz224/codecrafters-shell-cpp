@@ -47,7 +47,7 @@ vector<string> parseInput(const string& input) {
 
     for (size_t i = 0; i < input.length(); i++) {
         char c = input[i];
-       if(c == '\\' && !insideSingleQuotes && insideDoubleQuotes && input[i+1] != '\0')
+       if(c == '\\' && !insideSingleQuotes && !insideDoubleQuotes && input[i+1] != '\0')
       {
       //pushing the next character actually 
           current.push_back(input[++i]);
