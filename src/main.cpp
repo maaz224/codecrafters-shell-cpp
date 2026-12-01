@@ -44,8 +44,9 @@ void stdOut(const string& cleanedInput)
   string filename;
   string writeFile; 
    for(int i = 0; i < cleanedInput.length(); i++)
-    char c = cleanedInput[i];
+   
     {
+      char c = cleanedInput[i];
       if(c == '>' && cleanedInput[i+1] == ' ')
        {
          i = i +2; 
