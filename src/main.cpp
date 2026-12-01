@@ -223,7 +223,7 @@ int main() {
   }
   if(getCommandType(output) == Command::ECHO)
      {
-        string copyStringResult; 
+        
         bool isSlashinsideQuotes = false; 
         for(int j = 1; j < result.size(); j++)
             {
@@ -236,7 +236,7 @@ int main() {
                 cout << result[j];
 
               }
-            }
+            
 
               cout << "\n";   
       }
