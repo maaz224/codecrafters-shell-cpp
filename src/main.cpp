@@ -288,7 +288,7 @@ int main() {
       }
       else
       {
-        cout <<"$" << " " << ""\n";
+        cout <<"$" << " " << "\n";
       }
     }
   if(getCommandType(output) == Command::PWD)
