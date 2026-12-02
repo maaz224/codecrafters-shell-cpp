@@ -58,20 +58,21 @@ void stdOut(const string& cleanedInput)
     }
     for(int k = 0; k < cleanedInput.length(); k++)
      {
-      if(cleanedInput[i] == '>')
+      if(cleanedInput[k] == '>')
        {
           break; 
        }
       else
-     { 
-       writeFile.push_back[cleanedInput[k]];
+      { 
+       writeFile.push_back(cleanedInput[k]);
       }  
      }
-  }
+  
   string currentPath = filesystem::current_path().string();
   string currentPathWFile = currentPath + "/" + filename;  
   std::ofstream file(filename);
-  if(access(currentPathWFile, R_OK ) == 0 )
+
+  if(access(currentPathWFile.c_str(), R_OK ) == 0 )
   {
      file << writeFile << "\n";
   }
