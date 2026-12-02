@@ -72,7 +72,7 @@ void stdOut(const string& cleanedInput)
   string currentPathWFile = currentPath + "/" + filename;  
   std::ofstream file(filename);
 
-  if(access(currentPathWFile.c_str(), R_OK ) == 0 )
+  if(access(filename.c_str(), R_OK ) == 0 )
   {
      file << writeFile << "\n";
   }
