@@ -18,7 +18,8 @@ using namespace std;
       TYPE,
       EXIT,
       PWD,
-      CD, 
+      CD,
+      LS,
       UNKNOWN
   };
 
@@ -29,6 +30,7 @@ using namespace std;
       if(cmd == "PAUSE") return Command::PAUSE;
       if(cmd == "pwd" || cmd == " pwd") return Command::PWD;
       if(cmd == "cd" || cmd == " cd") return Command::CD;
+      if(cmd =="ls" || cmd == " ls") return Command::LS;
       if(cmd == "exit" || cmd == " exit") return Command::EXIT;
       if(cmd == "echo" || cmd == " echo") return Command::ECHO;
       if(cmd == "type") return Command::TYPE;
@@ -278,7 +280,17 @@ int main() {
 
               cout << "\n";   
       }
-        
+    if(getCommandType(output) == Command::LS)
+    {
+      if(access(result[1].c_str(), R_OK) == 0)
+      {
+        cout << "$\n";
+      }
+      else
+      {
+        cout <<"$\n";
+      }
+    }
   if(getCommandType(output) == Command::PWD)
     {
       cout << filesystem::current_path().string() << std::endl;;
