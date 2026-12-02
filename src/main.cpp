@@ -284,11 +284,11 @@ int main() {
     {
       if(access(result[1].c_str(), R_OK) == 0)
       {
-        cout << "$ " ;
+        cout << "\n"
       }
       else
       {
-        cout <<"$ ";
+        cout << "\n";
       }
     }
   if(getCommandType(output) == Command::PWD)
