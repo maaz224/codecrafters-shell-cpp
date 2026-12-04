@@ -269,7 +269,7 @@ int main() {
         //the result[0] ctonains command echo , like echo hello world result [0] = command, result[1] == hello result[2] == world
                 if(j  > 1)
                 {
-                  cout << ' ';
+                  
                 }
                 
                 cout << result[j];
