@@ -300,7 +300,7 @@ int main() {
     {
       if(access(result[2].c_str(), R_OK) == 0)
       {
-       stdOut(result); 
+       stdOut(result[2]); 
       }
       else
       {
