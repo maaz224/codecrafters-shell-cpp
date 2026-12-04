@@ -289,6 +289,7 @@ int main() {
       else
       {
         cout << "this does not work\n ";
+        cout << result[1];  
       }
     }
   if(getCommandType(output) == Command::PWD)
