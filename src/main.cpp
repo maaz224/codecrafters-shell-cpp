@@ -288,7 +288,10 @@ int main() {
      
           if (executableByPath == "not found") 
            {
-             cout << result <<  ": not found\n";
+            cout < result[0]; 
+            cout << result[1]; 
+             cout << result[2]; 
+              cout << ": not found\n";
             
            }              
           else 
