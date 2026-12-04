@@ -282,14 +282,14 @@ int main() {
       }
     if(getCommandType(output) == Command::LS)
     {
-      if(access(result[1].c_str(), R_OK) == 0)
+      if(access(result[2].c_str(), R_OK) == 0)
       {
         cout << "if this works\n";
       }
       else
       {
         cout << "this does not work\n ";
-        cout << result[1];  
+        cout << result[2];  
       }
     }
   if(getCommandType(output) == Command::PWD)
