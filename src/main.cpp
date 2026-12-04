@@ -20,6 +20,7 @@ using namespace std;
       PWD,
       CD,
       LS,
+      CAT, 
       UNKNOWN
   };
 
@@ -28,6 +29,7 @@ using namespace std;
       if(cmd == "START") return Command::START;
       if(cmd == "STOP") return Command::STOP;
       if(cmd == "PAUSE") return Command::PAUSE;
+      if(cmd == "cat" || " cat") return Command::CAT;
       if(cmd == "pwd" || cmd == " pwd") return Command::PWD;
       if(cmd == "cd" || cmd == " cd") return Command::CD;
       if(cmd =="ls" || cmd == " ls") return Command::LS;
@@ -280,6 +282,20 @@ int main() {
 
               cout << "\n";   
       }
+    if(getCommandType(output) == Command::CAT)
+    {
+         string executableByPath = checkingPathbyCommand(result[2]);
+     
+          if (executableByPath == "not found") 
+           {
+             cout << remaining_text << ": not found\n"; 
+           }              
+          else 
+           {
+            cout << result[2] << " is " << executableByPath << '\n';
+           }
+
+    }
     if(getCommandType(output) == Command::LS)
     {
       if(access(result[2].c_str(), R_OK) == 0)
