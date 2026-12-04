@@ -288,7 +288,8 @@ int main() {
      
           if (executableByPath == "not found") 
            {
-             cout << result[2] <<  ": not found\n"; 
+             cout << result <<  ": not found\n";
+            
            }              
           else 
            {
@@ -300,7 +301,7 @@ int main() {
     {
       if(access(result[2].c_str(), R_OK) == 0)
       {
-       stdOut(result[2]); 
+        
       }
       else
       {
