@@ -284,7 +284,7 @@ int main() {
     {
       if(access(result[2].c_str(), R_OK) == 0)
       {
-        cout << "$\n" << " "; 
+        cout << "$" << " "; 
       }
       else
       {
