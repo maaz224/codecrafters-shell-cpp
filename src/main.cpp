@@ -288,7 +288,7 @@ int main() {
      
           if (executableByPath == "not found") 
            {
-             cout << remaining_text << ": not found\n"; 
+             cout << ": not found\n"; 
            }              
           else 
            {
